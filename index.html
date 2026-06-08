@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SA Election Voting System</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div>
+        <p class="eyebrow">South Africa Election Demo</p>
+        <h1>SA Election Voting System</h1>
+        <p class="subtitle">A local election project with voter checks, municipality selection, ballot casting, audit messages, and public results shown as a bar graph.</p>
+      </div>
+      <aside class="election-card">
+        <span>Election</span>
+        <strong>National Assembly Demo</strong>
+        <small>Votes cannot be edited in the app</small>
+      </aside>
+    </header>
+
+    <nav class="tabs" aria-label="Voting system views">
+      <button class="tab active" type="button" data-view="voteView">Vote</button>
+      <button class="tab" type="button" data-view="resultsView">Public Results</button>
+      <button class="tab" type="button" data-view="adminView">Admin</button>
+    </nav>
+
+    <main>
+      <section id="voteView" class="view active">
+        <div class="grid two-col">
+          <section class="panel">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Step 1</p>
+                <h2>Voter Verification</h2>
+              </div>
+              <span id="voterStatus" class="status-pill">Not checked</span>
+            </div>
+
+            <form id="voterForm">
+              <label for="voterName">Full name</label>
+              <input id="voterName" type="text" placeholder="Example: Lerato Mokoena" required />
+
+              <label for="idNumber">South African citizen ID number</label>
+              <input id="idNumber" type="text" inputmode="numeric" maxlength="13" placeholder="13-digit ID number" required />
+              <p class="field-help">Demo valid citizen ID for testing: 9001015009086</p>
+
+              <label for="province">Province</label>
+              <select id="province" required>
+                <option value="">Select province</option>
+                <option>Eastern Cape</option>
+                <option>Free State</option>
+                <option>Gauteng</option>
+                <option>KwaZulu-Natal</option>
+                <option>Limpopo</option>
+                <option>Mpumalanga</option>
+                <option>Northern Cape</option>
+                <option>North West</option>
+                <option>Western Cape</option>
+              </select>
+
+              <label for="municipality">Local municipality</label>
+              <select id="municipality" required disabled>
+                <option value="">Select province first</option>
+              </select>
+
+              <button class="primary" type="submit">Verify Voter</button>
+            </form>
+
+            <p id="voterMessage" class="message">Enter voter details before choosing a party.</p>
+          </section>
+
+          <section class="panel">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Step 2</p>
+                <h2>Ballot Paper</h2>
+              </div>
+              <span id="selectedParty" class="status-pill">None</span>
+            </div>
+
+            <label for="partySearch">Find party</label>
+            <input id="partySearch" type="search" placeholder="Search party name or abbreviation" />
+
+            <div id="ballotList" class="ballot-list"></div>
+            <button id="castVote" class="primary" type="button" disabled>Cast Vote</button>
+            <p id="voteMessage" class="message">Verify first, then select one party.</p>
+          </section>
+        </div>
+      </section>
+
+      <section id="resultsView" class="view">
+        <section class="panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Public</p>
+              <h2>Live Election Results</h2>
+            </div>
+            <span id="totalVotes" class="status-pill">0 votes</span>
+          </div>
+
+          <div id="barChart" class="bar-chart" aria-label="Election results bar graph"></div>
+          <div id="resultTable" class="result-table"></div>
+        </section>
+      </section>
+
+      <section id="adminView" class="view">
+        <div class="grid two-col">
+          <section class="panel">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Security</p>
+                <h2>Vote Protection</h2>
+              </div>
+              <span class="status-pill">Locked</span>
+            </div>
+
+            <p class="message">Votes can only be added by the ballot form. This demo has no button to edit, add sample votes, or reset public results.</p>
+            <p class="message">Voter verification requires a valid 13-digit South African citizen ID number.</p>
+            <p class="message">The ballot uses the 52 parties from the IEC 2024 national compensatory ballot list, so the project stays usable while still using real IEC election parties.</p>
+            <p class="message">This is a classroom project. Real elections need secure servers, observers, encryption, paper trails, and independent audits.</p>
+          </section>
+
+          <section class="panel">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Audit</p>
+                <h2>Voting Activity</h2>
+              </div>
+              <button id="clearAudit" type="button">Clear Log</button>
+            </div>
+
+            <ol id="auditLog" class="audit-log"></ol>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

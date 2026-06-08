@@ -1,0 +1,418 @@
+:root {
+  --bg: #edf2f7;
+  --ink: #17202a;
+  --muted: #64748b;
+  --panel: #ffffff;
+  --line: #d6dee8;
+  --green: #0f7a55;
+  --green-dark: #0a6043;
+  --blue: #1d4ed8;
+  --red: #b91c1c;
+  --amber: #b45309;
+  --soft: #f7f9fc;
+  --shadow: 0 18px 45px rgba(23, 32, 42, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    linear-gradient(135deg, rgba(15, 122, 85, 0.1), transparent 34%),
+    linear-gradient(315deg, rgba(29, 78, 216, 0.08), transparent 38%),
+    var(--bg);
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--ink);
+  cursor: pointer;
+  font-weight: 700;
+  padding: 11px 14px;
+}
+
+button:hover:not(:disabled) {
+  border-color: var(--green);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+input,
+select {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fbfcfe;
+  color: var(--ink);
+  padding: 12px;
+  outline: none;
+}
+
+input:focus,
+select:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(15, 122, 85, 0.14);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1 {
+  max-width: 760px;
+  font-size: clamp(2rem, 4vw, 4rem);
+  line-height: 1;
+}
+
+h2 {
+  font-size: 1.15rem;
+}
+
+label {
+  display: block;
+  margin: 14px 0 7px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+main,
+.hero,
+.tabs {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 34px 20px 20px;
+}
+
+.eyebrow {
+  color: var(--green);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.subtitle {
+  max-width: 700px;
+  margin-top: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.election-card,
+.panel,
+.tabs {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: var(--shadow);
+}
+
+.election-card {
+  display: grid;
+  gap: 5px;
+  min-width: 245px;
+  padding: 16px;
+}
+
+.election-card span,
+.election-card small {
+  color: var(--muted);
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 18px;
+  padding: 8px;
+}
+
+.tab.active {
+  border-color: var(--green);
+  background: #e8f7f0;
+  color: var(--green-dark);
+}
+
+main {
+  padding: 0 20px 34px;
+}
+
+.view {
+  display: none;
+}
+
+.view.active {
+  display: block;
+}
+
+.grid {
+  display: grid;
+  gap: 18px;
+}
+
+.two-col {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.panel {
+  padding: 20px;
+}
+
+.section-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.status-pill {
+  min-width: 84px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 7px 10px;
+  text-align: center;
+}
+
+.primary {
+  width: 100%;
+  margin-top: 16px;
+  border-color: var(--green);
+  background: var(--green);
+  color: #ffffff;
+}
+
+.primary:hover:not(:disabled) {
+  background: var(--green-dark);
+}
+
+.danger {
+  border-color: rgba(185, 28, 28, 0.4);
+  color: var(--red);
+}
+
+.message {
+  margin-top: 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--soft);
+  color: var(--muted);
+  line-height: 1.45;
+  padding: 12px;
+}
+
+.message.success {
+  border-color: rgba(15, 122, 85, 0.35);
+  background: #ecfdf3;
+  color: var(--green-dark);
+}
+
+.message.error {
+  border-color: rgba(185, 28, 28, 0.35);
+  background: #fff1f2;
+  color: var(--red);
+}
+
+.ballot-list {
+  display: grid;
+  gap: 10px;
+}
+
+.ballot-option {
+  display: grid;
+  grid-template-columns: auto 74px 1fr auto;
+  gap: 12px;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--soft);
+  padding: 12px;
+}
+
+.ballot-option input {
+  width: 20px;
+  height: 20px;
+}
+
+.leader-photo {
+  display: grid;
+  place-items: center;
+  width: 74px;
+  height: 74px;
+  overflow: hidden;
+  border: 1px dashed #a8b4c4;
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.leader-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.party-mark {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  color: #ffffff;
+  font-weight: 800;
+}
+
+.party-name {
+  display: block;
+  font-weight: 800;
+}
+
+.party-desc {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.bar-chart {
+  display: grid;
+  gap: 14px;
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: 170px 1fr 72px;
+  gap: 12px;
+  align-items: center;
+}
+
+.bar-label {
+  font-weight: 800;
+}
+
+.bar-track {
+  height: 34px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #e5ebf2;
+}
+
+.bar-fill {
+  display: grid;
+  align-items: center;
+  min-width: 38px;
+  height: 100%;
+  padding-left: 10px;
+  color: #ffffff;
+  font-weight: 800;
+  transition: width 220ms ease;
+}
+
+.bar-votes {
+  color: var(--muted);
+  font-weight: 800;
+  text-align: right;
+}
+
+.result-table {
+  display: grid;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.result-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--soft);
+  padding: 10px 12px;
+}
+
+.audit-log {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding-left: 22px;
+}
+
+.audit-log li {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--soft);
+  color: var(--muted);
+  line-height: 1.4;
+  padding: 10px;
+}
+
+.empty-log {
+  list-style: none;
+}
+
+@media (max-width: 840px) {
+  .hero {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .two-col {
+    grid-template-columns: 1fr;
+  }
+
+  .bar-row {
+    grid-template-columns: 1fr;
+  }
+
+  .bar-votes {
+    text-align: left;
+  }
+}
+
+@media (max-width: 560px) {
+  .tabs,
+  .result-row,
+  .ballot-option {
+    grid-template-columns: 1fr;
+  }
+
+  .leader-photo {
+    width: 100%;
+    height: 120px;
+  }
+}
